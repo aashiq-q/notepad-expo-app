@@ -160,46 +160,14 @@ export default function EditorScreen() {
             </View>
           </View>
 
-          <View style={styles.contentContainer}>
-            <TextInput
-              ref={contentRef}
-              style={[styles.contentInput, { color: theme.text }]}
+          <View style={styles.richTextContainer}>
+            <RichTextEditor
+              initialContent={content}
+              onContentChange={setContent}
               placeholder="Start writing your note..."
-              placeholderTextColor={theme.textSecondary}
-              value={content}
-              onChangeText={setContent}
-              multiline
-              textAlignVertical="top"
-              autoFocus={!isEditing}
             />
           </View>
         </ScrollView>
-
-        <View style={[styles.toolbar, { backgroundColor: theme.surface, borderTopColor: theme.border }]}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.toolbarContent}>
-            <TouchableOpacity style={styles.toolButton}>
-              <Ionicons name="text-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Text style={[styles.toolButtonText, { color: theme.text }]}>B</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Text style={[styles.toolButtonTextItalic, { color: theme.text }]}>I</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Text style={[styles.toolButtonTextUnder, { color: theme.text }]}>U</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Ionicons name="list-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Ionicons name="image-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.toolButton}>
-              <Ionicons name="link-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
-          </ScrollView>
-        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
