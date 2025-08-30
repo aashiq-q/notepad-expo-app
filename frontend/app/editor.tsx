@@ -15,6 +15,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useNotesStore, Note } from '../store/notesStore';
 import { useThemeStore } from '../store/themeStore';
+import RichTextEditor from '../components/RichTextEditor';
 
 export default function EditorScreen() {
   const router = useRouter();
