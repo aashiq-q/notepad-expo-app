@@ -127,7 +127,7 @@ async def search_notes(query: str):
             {"title": {"$regex": query, "$options": "i"}},
             {"content": {"$regex": query, "$options": "i"}},
             {"category": {"$regex": query, "$options": "i"}},
-            {"tags": {"$in": [{"$regex": query, "$options": "i"}]}}
+            {"tags": {"$elemMatch": {"$regex": query, "$options": "i"}}}
         ]
     }
     notes = await db.notes.find(search_filter).sort("updatedAt", -1).to_list(1000)
