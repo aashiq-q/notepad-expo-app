@@ -107,15 +107,18 @@
 ## backend:
   - task: "Notes CRUD API endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented complete Notes API with CRUD operations, search functionality. Added models for Note, NoteCreate, NoteUpdate. All endpoints follow REST conventions."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed successfully. Fixed two minor issues: 1) Added Optional typing for nullable fields in Pydantic models to handle notes without category/tags, 2) Fixed MongoDB search query for tags using $elemMatch instead of nested $regex in $in. All 22 test cases passed including: Root endpoint, CRUD operations (Create/Read/Update/Delete), search functionality across title/content/category/tags, error handling for non-existent resources, and data persistence verification. API handles realistic notepad data correctly with categories, tags, timestamps, and pinning functionality."
 
 ## frontend:
   - task: "Notes List Screen with Theme Support"
