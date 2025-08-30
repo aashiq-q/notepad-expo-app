@@ -48,16 +48,16 @@ class Note(BaseModel):
 class NoteCreate(BaseModel):
     title: str
     content: str
-    category: str = None
+    category: Optional[str] = None
     tags: List[str] = []
     isPinned: bool = False
 
 class NoteUpdate(BaseModel):
-    title: str = None
-    content: str = None
-    category: str = None
-    tags: List[str] = None
-    isPinned: bool = None
+    title: Optional[str] = None
+    content: Optional[str] = None
+    category: Optional[str] = None
+    tags: Optional[List[str]] = None
+    isPinned: Optional[bool] = None
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
