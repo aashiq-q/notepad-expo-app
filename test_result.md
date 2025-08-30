@@ -202,3 +202,5 @@
 ## agent_communication:
   - agent: "main"
     message: "Implemented complete notepad app with rich text editing, search, categories, tags, themes, and local storage. Backend API is ready with all CRUD operations. Frontend has all screens with modern UI. Ready for comprehensive testing of both backend and frontend functionality."
+  - agent: "testing"
+    message: "Backend testing completed successfully! All 22 test cases passed. Fixed two minor Pydantic model issues during testing. The Notes CRUD API is fully functional with proper error handling, search capabilities, and data persistence. Ready for frontend testing or production use."
