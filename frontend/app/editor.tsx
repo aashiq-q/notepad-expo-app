@@ -228,42 +228,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: 'rgba(128, 128, 128, 0.1)',
   },
-  contentContainer: {
+  richTextContainer: {
     flex: 1,
     paddingHorizontal: 16,
     paddingBottom: 16,
-  },
-  contentInput: {
-    fontSize: 16,
-    lineHeight: 24,
-    minHeight: 300,
-    textAlignVertical: 'top',
-  },
-  toolbar: {
-    borderTopWidth: 1,
-    paddingVertical: 12,
-  },
-  toolbarContent: {
-    paddingHorizontal: 16,
-    gap: 16,
-  },
-  toolButton: {
-    padding: 8,
-    minWidth: 36,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  toolButtonText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  toolButtonTextItalic: {
-    fontSize: 16,
-    fontStyle: 'italic',
-    fontWeight: '500',
-  },
-  toolButtonTextUnder: {
-    fontSize: 16,
-    textDecorationLine: 'underline',
   },
 });
