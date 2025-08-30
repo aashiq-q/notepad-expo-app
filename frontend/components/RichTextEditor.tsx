@@ -153,23 +153,37 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  richTextContainer: {
+  textContainer: {
     flex: 1,
+    paddingHorizontal: 16,
   },
-  richEditor: {
-    flex: 1,
-    minHeight: 200,
-    borderWidth: 0,
-  },
-  richToolbar: {
-    borderTopWidth: 1,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  toolbarButton: {
+  textInput: {
     fontSize: 16,
-    fontWeight: '500',
-    minWidth: 24,
-    textAlign: 'center',
+    lineHeight: 24,
+    minHeight: 300,
+    textAlignVertical: 'top',
+    padding: 12,
+  },
+  toolbar: {
+    borderTopWidth: 1,
+    paddingVertical: 8,
+  },
+  toolbarContent: {
+    paddingHorizontal: 16,
+    alignItems: 'center',
+  },
+  toolButton: {
+    padding: 12,
+    marginHorizontal: 4,
+    borderRadius: 8,
+    minWidth: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  showToolbarButton: {
+    alignItems: 'center',
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(0,0,0,0.1)',
   },
 });
