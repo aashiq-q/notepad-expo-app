@@ -35,6 +35,30 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class Note(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    content: str
+    category: str = None
+    tags: List[str] = []
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+    updatedAt: datetime = Field(default_factory=datetime.utcnow)
+    isPinned: bool = False
+
+class NoteCreate(BaseModel):
+    title: str
+    content: str
+    category: str = None
+    tags: List[str] = []
+    isPinned: bool = False
+
+class NoteUpdate(BaseModel):
+    title: str = None
+    content: str = None
+    category: str = None
+    tags: List[str] = None
+    isPinned: bool = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
