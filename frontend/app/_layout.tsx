@@ -1,13 +1,17 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { useThemeStore } from '../store/themeStore';
+import { useNotesStore } from '../store/notesStore';
 import { StatusBar } from 'expo-status-bar';
 
 export default function RootLayout() {
   const { loadTheme, isDarkMode } = useThemeStore();
+  const { loadNotes } = useNotesStore();
 
   useEffect(() => {
+    // Initialize theme and notes on app start
     loadTheme();
+    loadNotes();
   }, []);
 
   return (
