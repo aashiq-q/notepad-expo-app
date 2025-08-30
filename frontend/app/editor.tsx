@@ -46,6 +46,10 @@ export default function EditorScreen() {
   }, [id, notes]);
 
   const handleSave = async () => {
+    console.log('Save button pressed');
+    console.log('Title:', title);
+    console.log('Content:', content);
+    
     if (!title.trim() && !content.trim()) {
       Alert.alert('Empty Note', 'Please add some content before saving.');
       return;
@@ -64,14 +68,21 @@ export default function EditorScreen() {
       isPinned: false,
     };
 
+    console.log('Saving note data:', noteData);
+
     try {
       if (isEditing && currentNote) {
+        console.log('Updating existing note:', currentNote.id);
         await updateNote(currentNote.id, noteData);
       } else {
+        console.log('Creating new note');
         await saveNote(noteData);
       }
+      
+      Alert.alert('Success', 'Note saved successfully!');
       router.back();
     } catch (error) {
+      console.error('Save error:', error);
       Alert.alert('Error', 'Failed to save note. Please try again.');
     }
   };
